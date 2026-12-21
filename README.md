@@ -10,7 +10,7 @@ It also has optional switches to hide comments and recommended videos. Every swi
 
 1. [What it does](#what-it-does)
 2. [Which browsers it works in](#which-browsers-it-works-in)
-3. [Download the code](#step-1-download-the-code)
+3. [Download](#step-1-download)
 4. [Install in Chrome](#install-in-chrome)
 5. [Install in Edge, Brave, Opera or Vivaldi](#install-in-edge-brave-opera-or-vivaldi)
 6. [Install in Safari on a Mac](#install-in-safari-on-a-mac)
@@ -24,7 +24,8 @@ It also has optional switches to hide comments and recommended videos. Every swi
 14. [Privacy](#privacy)
 15. [How it works (for developers)](#how-it-works-for-developers)
 16. [Contributing and fixing things YouTube breaks](#contributing-and-fixing-things-youtube-breaks)
-17. [Publishing to the Chrome Web Store or App Store](#publishing-to-the-chrome-web-store-or-app-store)
+17. [Releases and publishing](#releases-and-publishing)
+18. [Licence](#licence)
 
 ---
 
@@ -68,34 +69,40 @@ It works on both **www.youtube.com** (the desktop site) and **m.youtube.com** (t
 
 ---
 
-## Step 1: Download the code
+## Step 1: Download
 
-Every install method below starts with the code on your computer.
+There are separate downloads for Chrome and for Safari. Get them from the [Releases page](https://github.com/ykapf/no-shorts/releases):
 
-**Easiest way (no tools needed):**
+| You want | Download | What is inside |
+| --- | --- | --- |
+| **Chrome**, Edge, Brave, Opera, Vivaldi, Arc | The newest release named **Chrome**, file `no-shorts-chrome-<version>.zip` | The ready-to-load extension |
+| **Safari** on Mac, iPhone or iPad | The newest release named **Safari**, file `no-shorts-safari-<version>.zip` | The Xcode project plus the extension code, ready to build |
 
-1. Go to [github.com/ykapf/no-shorts](https://github.com/ykapf/no-shorts).
-2. Click the green **Code** button near the top of the page.
-3. Click **Download ZIP**.
-4. Find the downloaded file (usually in your Downloads folder) and **double-click it to unzip it**. You get a folder called `no-shorts-main`.
-5. **Move that folder somewhere permanent**, such as your Documents folder.
+Then:
 
-> **Important:** do not delete or move this folder after installing in Chrome. Chrome loads the extension from this folder every time it starts. If the folder disappears, the extension stops working.
+1. Click the `.zip` file under **Assets** in the right release to download it.
+2. Find it (usually in your Downloads folder) and **double-click it to unzip it**. You get a folder with the same name, for example `no-shorts-chrome-2.0.0`.
+3. **Move that folder somewhere permanent**, such as your Documents folder.
 
-**If you use git:**
+> **Important for Chrome:** do not delete or move this folder after installing. Chrome loads the extension from this folder every time it starts. If the folder disappears, the extension stops working.
+
+> **Why is there no ready-made Safari app to download?** Apple only lets a Mac open apps from other people if they are signed with a paid Developer ID and checked by Apple, and on iPhone and iPad apps can only come from the App Store or your own Xcode. So for now Safari users build the app themselves from the Safari download. It takes about 10 minutes the first time and the steps are below.
+
+**Alternatively, the whole code:** on the [main page](https://github.com/ykapf/no-shorts), click the green **Code** button, then **Download ZIP** (you get a folder called `no-shorts-main`), or use git:
 
 ```sh
 git clone https://github.com/ykapf/no-shorts.git
 ```
 
-Inside the folder you will see:
+The full code has this layout:
 
 ```
 no-shorts/
   extension/     <- the extension itself (this is what you load into Chrome)
   safari/        <- the Xcode project for Safari on Mac, iPhone and iPad
-  scripts/       <- packaging helper
+  scripts/       <- packaging helpers
   README.md      <- this file
+  LICENSE        <- MIT licence
 ```
 
 ---
@@ -109,7 +116,11 @@ This takes about two minutes.
    (Or click the three-dot menu at the top right, then **Extensions**, then **Manage Extensions**.)
 3. In the **top right** corner of the page, turn on **Developer mode**.
 4. Three new buttons appear at the top left. Click **Load unpacked**.
-5. A folder picker opens. Go into the `no-shorts-main` folder you unzipped, select the **`extension`** folder inside it (not the outer folder), and click **Select** (Windows: **Select Folder**).
+5. A folder picker opens. Select the folder you unzipped:
+   - from the **Chrome release**: select the `no-shorts-chrome-<version>` folder itself (it has `manifest.json` directly inside);
+   - from the **full code**: go into `no-shorts-main` and select the **`extension`** folder inside it.
+
+   Then click **Select** (Windows: **Select Folder**).
 6. **No Shorts** now appears in your list of extensions with its icon (a phone with a red line through it). Make sure its switch is on (blue).
 7. **Pin it to your toolbar** so the settings are one click away:
    1. Click the **puzzle piece** icon to the right of the address bar.
@@ -118,7 +129,7 @@ This takes about two minutes.
 
 > **"Disable developer mode extensions" warning:** Chrome sometimes shows a pop-up on startup about extensions loaded in developer mode. This is normal for any extension that is not from the Chrome Web Store. Click the **X** or **Cancel** to dismiss it, not **Disable**.
 
-> **Wrong folder?** If Chrome says **"Manifest file is missing or unreadable"**, you picked the wrong folder. Pick the folder that directly contains `manifest.json`, which is the `extension` folder.
+> **Wrong folder?** If Chrome says **"Manifest file is missing or unreadable"**, you picked the wrong folder. Pick the folder that directly contains `manifest.json`: the unzipped Chrome release folder, or the `extension` folder in the full code.
 
 ---
 
@@ -138,7 +149,7 @@ Then:
 
 1. Open the extensions page from the table.
 2. Turn on **Developer mode**.
-3. Click **Load unpacked** and select the **`extension`** folder.
+3. Click **Load unpacked** and select the unzipped Chrome release folder (or the **`extension`** folder in the full code).
 4. Reload YouTube.
 
 ---
@@ -156,8 +167,10 @@ Safari extensions have to be wrapped in a small Mac app. Apple only lets you run
 ### 1. Open the project
 
 1. Install Xcode and open it once so it can finish installing its components. Accept the licence if asked.
-2. [Download the code](#step-1-download-the-code).
-3. In Finder, open `no-shorts-main`, then `safari`, then `No Shorts`, and **double-click `No Shorts.xcodeproj`**. Xcode opens the project.
+2. [Download the Safari release](#step-1-download) and unzip it.
+3. In Finder, open the `no-shorts-safari-<version>` folder, then `safari`, then `No Shorts`, and **double-click `No Shorts.xcodeproj`**. Xcode opens the project. (From the full code, the path is `no-shorts-main/safari/No Shorts/`.)
+
+   Keep the `extension` folder next to the `safari` folder: the Xcode project reads the extension's files from there.
 
 ### 2. Sign it with your own Apple ID
 
@@ -297,13 +310,16 @@ The popup looks like this:
 
 **Chrome and Chromium browsers:**
 
-1. Download the latest code again ([Step 1](#step-1-download-the-code)) and **replace the old folder** with the new one, in the same place. With git, just run `git pull` in the folder.
-2. Open `chrome://extensions` and click the **reload** (circular arrow) icon on the No Shorts card.
-3. Reload any open YouTube tabs.
+1. Download the newest **Chrome** release ([Step 1](#step-1-download)) and unzip it.
+2. Copy its contents over your old extension folder, replacing the files. (With git, run `git pull` instead.)
+3. Open `chrome://extensions` and click the **reload** (circular arrow) icon on the No Shorts card.
+4. Reload any open YouTube tabs.
 
-If you put the new version in a different folder, remove the old No Shorts from `chrome://extensions` first, then **Load unpacked** again with the new folder. Your settings reset to the defaults in that case.
+If you would rather keep the new version in a new folder, remove the old No Shorts from `chrome://extensions` first, then **Load unpacked** again with the new folder. Your settings reset to the defaults in that case.
 
-**Safari (Mac, iPhone, iPad):** download the latest code, open the project, check your signing settings are still yours, and press **Play** in Xcode again. The new version replaces the old one and keeps your settings.
+**Safari (Mac, iPhone, iPad):** download the newest **Safari** release, open the project, set your Team and Bundle Identifier again (use the same identifiers as before so it updates in place), and press **Play** in Xcode. The new version replaces the old one and keeps your settings.
+
+**Getting told about new versions:** on the [GitHub page](https://github.com/ykapf/no-shorts), click **Watch > Custom > Releases**.
 
 ---
 
@@ -328,7 +344,7 @@ If you put the new version in a different folder, remove the old No Shorts from 
 
 ### Chrome: "Manifest file is missing or unreadable"
 
-You selected the wrong folder. Select the `extension` folder, the one that contains `manifest.json`.
+You selected the wrong folder. Select the folder that directly contains `manifest.json`: the unzipped Chrome release folder, or the `extension` folder in the full code.
 
 ### Chrome: the extension disappeared or says the files are missing
 
@@ -382,7 +398,10 @@ Not at the moment. Chrome for Android does not support extensions.
 Yes. With **Open Shorts as normal videos** on, it plays in the normal player. With it off, it opens in the usual Shorts player.
 
 **Why is it not in the Chrome Web Store or App Store?**
-It may be later. Until then, the steps above install it straight from this code.
+It may be later. Until then, the steps above install it straight from the releases.
+
+**Can I share it or change it?**
+Yes. It is MIT licensed: use it, change it and share it, as long as the licence notice stays with the code.
 
 ---
 
@@ -449,19 +468,39 @@ Bug reports are welcome as [issues](https://github.com/ykapf/no-shorts/issues). 
 
 ---
 
-## Publishing to the Chrome Web Store or App Store
+## Releases and publishing
 
 For maintainers.
 
-**Chrome Web Store:**
+Chrome and Safari are released separately, each with its own tag, so one can be updated without the other:
 
-1. Bump `version` in `extension/manifest.json`.
-2. Run:
+| Release | Tag | Asset | Built by |
+| --- | --- | --- | --- |
+| Chrome | `chrome-v<version>` | `no-shorts-chrome-<version>.zip` (extension files at the top level, also the Chrome Web Store upload) | `scripts/package-chrome.sh` |
+| Safari | `safari-v<version>` | `no-shorts-safari-<version>.zip` (`extension/`, `safari/`, README, LICENSE) | `scripts/package-safari.sh` |
+
+To cut a release:
+
+1. Bump `version` in `extension/manifest.json`. For Safari, also set **MARKETING_VERSION** to match and bump **CURRENT_PROJECT_VERSION** in the Xcode project. Commit.
+2. Build the zip:
 
    ```sh
-   scripts/package-chrome.sh
+   scripts/package-chrome.sh    # or scripts/package-safari.sh
    ```
 
-3. Upload `dist/no-shorts-chrome-<version>.zip` in the [Chrome Web Store developer dashboard](https://chrome.google.com/webstore/devconsole).
+3. Publish it:
 
-**App Store (Mac, iPhone, iPad):** needs a paid Apple Developer account. In Xcode, set **MARKETING_VERSION** to match the manifest version and bump **CURRENT_PROJECT_VERSION**, then use **Product > Archive** for each platform and upload through the Organizer to App Store Connect.
+   ```sh
+   gh release create chrome-v2.0.1 dist/no-shorts-chrome-2.0.1.zip --title "Chrome v2.0.1" --notes "What changed"
+   gh release create safari-v2.0.1 dist/no-shorts-safari-2.0.1.zip --title "Safari (Mac, iPhone, iPad) v2.0.1" --notes "What changed"
+   ```
+
+**Chrome Web Store:** upload the same `no-shorts-chrome-<version>.zip` in the [developer dashboard](https://chrome.google.com/webstore/devconsole).
+
+**App Store (Mac, iPhone, iPad):** needs a paid Apple Developer account. In Xcode use **Product > Archive** for each platform and upload through the Organizer to App Store Connect.
+
+---
+
+## Licence
+
+[MIT](LICENSE). Free to use, change and share.
