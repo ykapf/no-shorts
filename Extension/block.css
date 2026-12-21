@@ -1,0 +1,59 @@
+/* Hides every place YouTube shows Shorts. Plain CSS, so they are gone before
+   they can be drawn, however late YouTube loads them in. One selector per rule:
+   a selector Safari dislikes then only loses its own rule. */
+
+/* ---- Phone site (m.youtube.com) ---- */
+
+/* Shorts button in the bottom bar */
+ytm-pivot-bar-item-renderer:has(.pivot-shorts) { display: none !important; }
+.pivot-shorts { display: none !important; }
+
+/* Rows of Shorts in home, search, channels and under a video */
+ytm-reel-shelf-renderer { display: none !important; }
+grid-shelf-view-model:has(a[href*="/shorts/"]) { display: none !important; }
+grid-shelf-view-model:has(ytm-shorts-lockup-view-model) { display: none !important; }
+ytm-rich-section-renderer:has(a[href*="/shorts/"]) { display: none !important; }
+ytm-rich-section-renderer:has(ytm-shorts-lockup-view-model) { display: none !important; }
+
+/* Single Shorts mixed in with normal videos */
+ytm-shorts-lockup-view-model { display: none !important; }
+ytm-shorts-lockup-view-model-v2 { display: none !important; }
+ytm-rich-item-renderer:has(a[href*="/shorts/"]) { display: none !important; }
+ytm-video-with-context-renderer:has(a[href*="/shorts/"]) { display: none !important; }
+ytm-compact-video-renderer:has(a[href*="/shorts/"]) { display: none !important; }
+yt-lockup-view-model:has(a[href*="/shorts/"]) { display: none !important; }
+
+/* Shorts tab on a channel */
+yt-tab-shape[tab-title="Shorts"] { display: none !important; }
+
+/* The swipeable Shorts player itself */
+shorts-page { display: none !important; }
+shorts-carousel { display: none !important; }
+
+/* ---- Desktop site ("Request Desktop Website") ---- */
+ytd-reel-shelf-renderer { display: none !important; }
+ytd-rich-shelf-renderer[is-shorts] { display: none !important; }
+ytd-rich-section-renderer:has(a[href*="/shorts/"]) { display: none !important; }
+ytd-rich-item-renderer:has(a[href*="/shorts/"]) { display: none !important; }
+ytd-video-renderer:has(a[href*="/shorts/"]) { display: none !important; }
+ytd-compact-video-renderer:has(a[href*="/shorts/"]) { display: none !important; }
+ytd-guide-entry-renderer:has(a[href^="/shorts"]) { display: none !important; }
+ytd-mini-guide-entry-renderer:has(a[href^="/shorts"]) { display: none !important; }
+ytd-shorts { display: none !important; }
+
+/* ---- Posts (announcements, pictures, polls) in feeds ----
+   block.js marks pages opened to read posts with data-ns-posts; they stay there. */
+html:not([data-ns-posts]) ytm-rich-item-renderer:has(yt-post-header) { display: none !important; }
+html:not([data-ns-posts]) ytm-rich-item-renderer:has(ytm-backstage-post-renderer) { display: none !important; }
+html:not([data-ns-posts]) ytm-rich-item-renderer:has(ytm-post-renderer) { display: none !important; }
+html:not([data-ns-posts]) ytm-rich-section-renderer:has(yt-post-header) { display: none !important; }
+html:not([data-ns-posts]) ytm-rich-section-renderer:has(ytm-backstage-post-renderer) { display: none !important; }
+html:not([data-ns-posts]) ytm-backstage-post-thread-renderer { display: none !important; }
+html:not([data-ns-posts]) ytm-backstage-post-renderer { display: none !important; }
+html:not([data-ns-posts]) ytm-post-renderer { display: none !important; }
+html:not([data-ns-posts]) ytd-rich-item-renderer:has(ytd-post-renderer) { display: none !important; }
+html:not([data-ns-posts]) ytd-rich-section-renderer:has(ytd-post-renderer) { display: none !important; }
+html:not([data-ns-posts]) ytd-backstage-post-thread-renderer { display: none !important; }
+
+/* "Shorts" filter buttons, marked by block.js because they only differ by text */
+[data-no-shorts] { display: none !important; }
