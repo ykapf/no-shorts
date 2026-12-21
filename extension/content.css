@@ -1,0 +1,93 @@
+/* Hides parts of YouTube. Plain CSS, so they are gone before they can be
+   drawn, however late YouTube loads them in. content.js turns each group on
+   with a data-ns-* attribute on <html>, from the settings.
+   One selector per rule: a selector a browser dislikes then only loses its own rule. */
+
+/* ================= Shorts (data-ns-shorts) ================= */
+
+/* ---- Phone site (m.youtube.com) ---- */
+
+/* Shorts button in the bottom bar */
+html[data-ns-shorts] ytm-pivot-bar-item-renderer:has(.pivot-shorts) { display: none !important; }
+html[data-ns-shorts] .pivot-shorts { display: none !important; }
+
+/* Rows of Shorts in home, search, channels and under a video */
+html[data-ns-shorts] ytm-reel-shelf-renderer { display: none !important; }
+html[data-ns-shorts] grid-shelf-view-model:has(a[href*="/shorts/"]) { display: none !important; }
+html[data-ns-shorts] grid-shelf-view-model:has(ytm-shorts-lockup-view-model) { display: none !important; }
+html[data-ns-shorts] ytm-rich-section-renderer:has(a[href*="/shorts/"]) { display: none !important; }
+html[data-ns-shorts] ytm-rich-section-renderer:has(ytm-shorts-lockup-view-model) { display: none !important; }
+
+/* Single Shorts mixed in with normal videos */
+html[data-ns-shorts] ytm-shorts-lockup-view-model { display: none !important; }
+html[data-ns-shorts] ytm-shorts-lockup-view-model-v2 { display: none !important; }
+html[data-ns-shorts] ytm-rich-item-renderer:has(a[href*="/shorts/"]) { display: none !important; }
+html[data-ns-shorts] ytm-video-with-context-renderer:has(a[href*="/shorts/"]) { display: none !important; }
+html[data-ns-shorts] ytm-compact-video-renderer:has(a[href*="/shorts/"]) { display: none !important; }
+html[data-ns-shorts] yt-lockup-view-model:has(a[href*="/shorts/"]) { display: none !important; }
+
+/* Shorts tab on a channel */
+html[data-ns-shorts] yt-tab-shape[tab-title="Shorts"] { display: none !important; }
+
+/* ---- Desktop site ---- */
+html[data-ns-shorts] ytd-reel-shelf-renderer { display: none !important; }
+html[data-ns-shorts] ytd-rich-shelf-renderer[is-shorts] { display: none !important; }
+html[data-ns-shorts] ytd-rich-section-renderer:has(a[href*="/shorts/"]) { display: none !important; }
+html[data-ns-shorts] ytd-rich-item-renderer:has(a[href*="/shorts/"]) { display: none !important; }
+html[data-ns-shorts] ytd-video-renderer:has(a[href*="/shorts/"]) { display: none !important; }
+html[data-ns-shorts] ytd-grid-video-renderer:has(a[href*="/shorts/"]) { display: none !important; }
+html[data-ns-shorts] ytd-compact-video-renderer:has(a[href*="/shorts/"]) { display: none !important; }
+html[data-ns-shorts] grid-shelf-view-model:has(ytm-shorts-lockup-view-model-v2) { display: none !important; }
+html[data-ns-shorts] ytd-guide-entry-renderer:has(a[href^="/shorts"]) { display: none !important; }
+html[data-ns-shorts] ytd-guide-entry-renderer:has(a[title="Shorts"]) { display: none !important; }
+html[data-ns-shorts] ytd-mini-guide-entry-renderer:has(a[href^="/shorts"]) { display: none !important; }
+html[data-ns-shorts] ytd-mini-guide-entry-renderer[aria-label="Shorts"] { display: none !important; }
+html[data-ns-shorts] yt-tab-shape[tab-title="Shorts"] { display: none !important; }
+
+/* "Shorts" filter chips, marked by content.js because they only differ by text */
+html[data-ns-shorts] [data-no-shorts] { display: none !important; }
+
+/* ====== Shorts player, while being redirected (data-ns-redirect) ====== */
+html[data-ns-redirect] shorts-page { display: none !important; }
+html[data-ns-redirect] shorts-carousel { display: none !important; }
+html[data-ns-redirect] ytd-shorts { display: none !important; }
+
+/* ================= Posts (data-ns-posts) =================
+   Not on pages opened to read posts (data-ns-postspage). */
+html[data-ns-posts]:not([data-ns-postspage]) ytm-rich-item-renderer:has(yt-post-header) { display: none !important; }
+html[data-ns-posts]:not([data-ns-postspage]) ytm-rich-item-renderer:has(ytm-backstage-post-renderer) { display: none !important; }
+html[data-ns-posts]:not([data-ns-postspage]) ytm-rich-item-renderer:has(ytm-post-renderer) { display: none !important; }
+html[data-ns-posts]:not([data-ns-postspage]) ytm-rich-section-renderer:has(yt-post-header) { display: none !important; }
+html[data-ns-posts]:not([data-ns-postspage]) ytm-rich-section-renderer:has(ytm-backstage-post-renderer) { display: none !important; }
+html[data-ns-posts]:not([data-ns-postspage]) ytm-backstage-post-thread-renderer { display: none !important; }
+html[data-ns-posts]:not([data-ns-postspage]) ytm-backstage-post-renderer { display: none !important; }
+html[data-ns-posts]:not([data-ns-postspage]) ytm-post-renderer { display: none !important; }
+html[data-ns-posts]:not([data-ns-postspage]) ytd-rich-item-renderer:has(ytd-post-renderer) { display: none !important; }
+html[data-ns-posts]:not([data-ns-postspage]) ytd-rich-section-renderer:has(ytd-post-renderer) { display: none !important; }
+html[data-ns-posts]:not([data-ns-postspage]) ytd-rich-section-renderer:has(ytd-backstage-post-renderer) { display: none !important; }
+html[data-ns-posts]:not([data-ns-postspage]) ytd-backstage-post-thread-renderer { display: none !important; }
+html[data-ns-posts]:not([data-ns-postspage]) ytd-post-renderer { display: none !important; }
+
+/* ================= Comments (data-ns-comments) ================= */
+html[data-ns-comments] ytd-comments#comments { display: none !important; }
+html[data-ns-comments] ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"] { display: none !important; }
+html[data-ns-comments] ytm-comments-entry-point-header-renderer { display: none !important; }
+html[data-ns-comments] ytm-item-section-renderer[section-identifier="comments-entry-point"] { display: none !important; }
+html[data-ns-comments] ytm-item-section-renderer[data-content-type="comments"] { display: none !important; }
+html[data-ns-comments] ytm-engagement-panel-section-list-renderer:has(ytm-comment-section-renderer) { display: none !important; }
+html[data-ns-comments] ytm-comment-section-renderer { display: none !important; }
+html[data-ns-comments] yt-video-metadata-carousel-view-model:has(comments-entry-point-teaser-view-model) { display: none !important; }
+html[data-ns-comments] comments-entry-point-teaser-view-model { display: none !important; }
+
+/* ============ Recommendations (data-ns-recs) ============
+   Related videos beside and under a video, and the grid at the end. */
+html[data-ns-recs] ytd-watch-flexy #related { display: none !important; }
+html[data-ns-recs] ytd-watch-next-secondary-results-renderer { display: none !important; }
+html[data-ns-recs] .ytp-endscreen-content { display: none !important; }
+html[data-ns-recs] .ytp-fullscreen-grid { display: none !important; }
+html[data-ns-recs] .ytp-ce-element { display: none !important; }
+html[data-ns-recs] ytm-item-section-renderer[section-identifier="related-items"] { display: none !important; }
+html[data-ns-recs] ytm-single-column-watch-next-results-renderer ytm-item-section-renderer:has(ytm-video-with-context-renderer) { display: none !important; }
+html[data-ns-recs] ytm-single-column-watch-next-results-renderer ytm-item-section-renderer:has(ytm-compact-video-renderer) { display: none !important; }
+html[data-ns-recs] ytm-single-column-watch-next-results-renderer ytm-item-section-renderer:has(yt-lockup-view-model) { display: none !important; }
+html[data-ns-recs] ytm-single-column-watch-next-results-renderer ytm-reel-shelf-renderer { display: none !important; }

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>No Shorts</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon-48.png" alt="" width="28" height="28">
+    <h1>No Shorts</h1>
+    <label class="switch master" title="Turn everything on or off">
+      <input type="checkbox" data-key="enabled" aria-label="On">
+      <span class="track"></span>
+    </label>
+  </header>
+
+  <main id="options">
+    <label class="row">
+      <span><strong>Hide Shorts</strong><small>Shelves, the Shorts tab, search and subscriptions</small></span>
+      <span class="switch"><input type="checkbox" data-key="shorts"><span class="track"></span></span>
+    </label>
+    <label class="row">
+      <span><strong>Open Shorts as normal videos</strong><small>Sends /shorts/ links to the regular player</small></span>
+      <span class="switch"><input type="checkbox" data-key="redirect"><span class="track"></span></span>
+    </label>
+    <label class="row">
+      <span><strong>Hide posts</strong><small>Community posts in your feeds</small></span>
+      <span class="switch"><input type="checkbox" data-key="posts"><span class="track"></span></span>
+    </label>
+    <label class="row">
+      <span><strong>Hide comments</strong></span>
+      <span class="switch"><input type="checkbox" data-key="comments"><span class="track"></span></span>
+    </label>
+    <label class="row">
+      <span><strong>Hide recommendations</strong><small>Related videos next to and after a video</small></span>
+      <span class="switch"><input type="checkbox" data-key="recommendations"><span class="track"></span></span>
+    </label>
+  </main>
+
+  <footer>Changes apply to open YouTube tabs straight away.</footer>
+
+  <script src="settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
