@@ -24,15 +24,25 @@
     }
   },
   "options_ui": {
-    "page": "popup.html",
-    "open_in_tab": false
+    "page": "popup.html"
   },
-  "permissions": ["storage"],
+  "permissions": [
+    "storage"
+  ],
   "content_scripts": [
     {
-      "matches": ["*://youtube.com/*", "*://www.youtube.com/*", "*://m.youtube.com/*"],
-      "css": ["content.css"],
-      "js": ["settings.js", "content.js"],
+      "matches": [
+        "*://youtube.com/*",
+        "*://www.youtube.com/*",
+        "*://m.youtube.com/*"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "js": [
+        "settings.js",
+        "content.js"
+      ],
       "run_at": "document_start"
     }
   ]
