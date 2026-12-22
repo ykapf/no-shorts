@@ -2,6 +2,8 @@
 
 **A free browser extension that removes YouTube Shorts and community posts from YouTube.** It works in Chrome (and other Chromium browsers like Edge, Brave, Opera and Vivaldi) and in Safari on Mac, iPhone and iPad.
 
+**[Get it on the Chrome Web Store](https://chromewebstore.google.com/detail/ngmngkemookoolemggmknjdkpaahbpfi)** (Chrome, Edge, Brave, Opera, Vivaldi, Arc)
+
 It also has optional switches to hide comments and recommended videos. Every switch can be changed at any time from a small settings popup, and changes apply instantly to any YouTube tab you have open.
 
 ---
@@ -53,7 +55,7 @@ It works on both **www.youtube.com** (the desktop site) and **m.youtube.com** (t
 
 | Browser | Works? | How to install |
 | --- | --- | --- |
-| Google Chrome (Windows, Mac, Linux, ChromeOS) | Yes | [Load unpacked](#install-in-chrome), about 2 minutes |
+| Google Chrome (Windows, Mac, Linux, ChromeOS) | Yes | [Chrome Web Store](https://chromewebstore.google.com/detail/ngmngkemookoolemggmknjdkpaahbpfi), one click |
 | Microsoft Edge | Yes | [Load unpacked](#install-in-edge-brave-opera-or-vivaldi) |
 | Brave | Yes | [Load unpacked](#install-in-edge-brave-opera-or-vivaldi) |
 | Opera, Vivaldi, Arc and other Chromium browsers | Yes | [Load unpacked](#install-in-edge-brave-opera-or-vivaldi) |
@@ -109,7 +111,18 @@ no-shorts/
 
 ## Install in Chrome
 
-This takes about two minutes.
+### Easiest: from the Chrome Web Store
+
+1. Open **[No Shorts on the Chrome Web Store](https://chromewebstore.google.com/detail/ngmngkemookoolemggmknjdkpaahbpfi)**.
+2. Click **Add to Chrome**, then **Add extension**.
+3. Pin it: click the **puzzle piece** next to the address bar and click the **pin** next to No Shorts.
+4. Reload any open YouTube tabs. Done. Chrome keeps it up to date for you.
+
+This also works in **Edge, Brave, Opera, Vivaldi and Arc**. In Edge, click **Allow extensions from other stores** when the banner asks; in Opera, install **Install Chrome Extensions** first if prompted.
+
+### Manual: load it yourself
+
+Use this to run the latest code from GitHub before it reaches the store, or to change the code. It takes about two minutes.
 
 1. Open Chrome.
 2. In the address bar, type `chrome://extensions` and press **Enter**.
@@ -397,8 +410,8 @@ Not at the moment. Chrome for Android does not support extensions.
 **Can I still watch a Short if someone sends me a link?**
 Yes. With **Open Shorts as normal videos** on, it plays in the normal player. With it off, it opens in the usual Shorts player.
 
-**Why is it not in the Chrome Web Store or App Store?**
-It may be later. Until then, the steps above install it straight from the releases.
+**Is it on the Chrome Web Store or App Store?**
+It is on the [Chrome Web Store](https://chromewebstore.google.com/detail/ngmngkemookoolemggmknjdkpaahbpfi). It is not on the App Store yet, so Safari users build it with Xcode as described above.
 
 **Can I share it or change it?**
 Yes. It is MIT licensed: use it, change it and share it, as long as the licence notice stays with the code.
